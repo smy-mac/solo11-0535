@@ -1,0 +1,472 @@
+[
+  {
+    "scenario_id": "cross-10",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 10
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 20,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "top",
+        "top": 0,
+        "bottom": 3,
+        "R0": 2000,
+        "H": 0,
+        "g": 0,
+        "q": 0
+      },
+      {
+        "id": "base",
+        "top": 3,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 0,
+        "g": 0,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "cross-1",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 1
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 20,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "top",
+        "top": 0,
+        "bottom": 3,
+        "R0": 2000,
+        "H": 0,
+        "g": 0,
+        "q": 0
+      },
+      {
+        "id": "base",
+        "top": 3,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 0,
+        "g": 0,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "refusal-normal",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 10
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 20,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 1000,
+        "g": 500,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "refusal-10",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 10
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 20,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 1000,
+        "g": 500,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "refusal-7",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 10
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 20,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 1000,
+        "g": 500,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "evidence-normal",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 10
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 10,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 0,
+        "g": 0,
+        "q": 2
+      }
+    ],
+    "z": 3
+  },
+  {
+    "scenario_id": "evidence-lock",
+    "mode": "drive",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 10
+    },
+    "pad_id": "pad-1",
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 10,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 0,
+        "g": 0,
+        "q": 2
+      }
+    ],
+    "z": 3
+  },
+  {
+    "scenario_id": "hammer-bench",
+    "mode": "hammer",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "hammer": {
+      "id": "hc",
+      "eta": 1,
+      "rho": 1,
+      "K0": 2,
+      "k": 1,
+      "xmax": 1,
+      "L": 1
+    },
+    "pad_id": "pad-1"
+  },
+  {
+    "scenario_id": "soil-bench",
+    "mode": "soil",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "soil": {
+      "id": "sc",
+      "n_min": 1,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "layers": [
+      {
+        "id": "top",
+        "top": 0,
+        "bottom": 3,
+        "R0": 2000,
+        "H": 0,
+        "g": 0,
+        "q": 0
+      },
+      {
+        "id": "base",
+        "top": 3,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 0,
+        "g": 0,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "soil-trial",
+    "mode": "soil",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "soil": {
+      "id": "sc",
+      "n_min": 2,
+      "N_stop": 2,
+      "Rmin": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 1000,
+        "g": 500,
+        "q": 0
+      }
+    ],
+    "z": 0
+  },
+  {
+    "scenario_id": "joint-peak",
+    "mode": "joint",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 20,
+      "Shard": 30,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1"
+  },
+  {
+    "scenario_id": "joint-cumulative",
+    "mode": "joint",
+    "source_id": "synthetic-training",
+    "minute": 0,
+    "joint": {
+      "id": "jc",
+      "alpha": 1,
+      "beta": 2,
+      "Ssoft": 10,
+      "Shard": 12,
+      "Dlimit": 4,
+      "Q": 6,
+      "smax": 1,
+      "T": 5
+    },
+    "joint_id": "joint-1",
+    "pile_id": "pile-1",
+    "layers": [
+      {
+        "id": "base",
+        "top": 0,
+        "bottom": 12,
+        "R0": 3000,
+        "H": 0,
+        "g": 0,
+        "q": 2
+      }
+    ],
+    "z": 3
+  }
+]

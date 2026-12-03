@@ -1,0 +1,775 @@
+{
+  "cross-layer": [
+    {
+      "command": "drive.hit",
+      "scenario_id": "cross-10",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 12
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "cross-10",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 12
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "cross-1",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 12
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "cross-1",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 2,
+      "Eset": 12
+    },
+    {
+      "command": "hammer.replace",
+      "scenario_id": "cross-1",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "generation": 1,
+      "new_id": "pad-2"
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "cross-1",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 12
+    }
+  ],
+  "refusal": [
+    {
+      "command": "drive.hit",
+      "scenario_id": "refusal-normal",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 8
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "refusal-10",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 4
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "refusal-10",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 4
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "refusal-10",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 2,
+      "minute": 1,
+      "expect": 0,
+      "from_minute": 0,
+      "generation": 1
+    },
+    {
+      "command": "drive.retry",
+      "scenario_id": "refusal-10",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 3,
+      "minute": 1,
+      "expect": 2,
+      "generation": 1,
+      "Eset": 10
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "refusal-10",
+      "request_id": "r5",
+      "fact_id": "f5",
+      "expected_version": 3,
+      "minute": 2,
+      "expect": 0,
+      "from_minute": 1,
+      "generation": 1
+    },
+    {
+      "command": "drive.retry",
+      "scenario_id": "refusal-10",
+      "request_id": "r6",
+      "fact_id": "f6",
+      "expected_version": 4,
+      "minute": 2,
+      "expect": 0,
+      "generation": 1,
+      "Eset": 10
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "refusal-10",
+      "request_id": "r7",
+      "fact_id": "f7",
+      "expected_version": 5,
+      "minute": 2,
+      "expect": 0,
+      "Eset": 11
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "refusal-7",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 4
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "refusal-7",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 4
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "refusal-7",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 2,
+      "minute": 1,
+      "expect": 0,
+      "from_minute": 0,
+      "generation": 1
+    },
+    {
+      "command": "drive.retry",
+      "scenario_id": "refusal-7",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 3,
+      "minute": 1,
+      "expect": 2,
+      "generation": 1,
+      "Eset": 10
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "refusal-7",
+      "request_id": "r5",
+      "fact_id": "f5",
+      "expected_version": 3,
+      "minute": 2,
+      "expect": 0,
+      "from_minute": 1,
+      "generation": 1
+    },
+    {
+      "command": "drive.retry",
+      "scenario_id": "refusal-7",
+      "request_id": "r6",
+      "fact_id": "f6",
+      "expected_version": 4,
+      "minute": 2,
+      "expect": 0,
+      "generation": 1,
+      "Eset": 7
+    },
+    {
+      "command": "drive.retry",
+      "scenario_id": "refusal-7",
+      "request_id": "r7",
+      "fact_id": "f7",
+      "expected_version": 5,
+      "minute": 9,
+      "expect": 2,
+      "Eset": 10,
+      "generation": 1
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "refusal-7",
+      "request_id": "r8",
+      "fact_id": "f8",
+      "expected_version": 5,
+      "minute": 4,
+      "expect": 0,
+      "from_minute": 2,
+      "generation": 1
+    },
+    {
+      "command": "drive.retry",
+      "scenario_id": "refusal-7",
+      "request_id": "r9",
+      "fact_id": "f9",
+      "expected_version": 6,
+      "minute": 4,
+      "expect": 0,
+      "Eset": 11,
+      "generation": 1
+    }
+  ],
+  "evidence": [
+    {
+      "command": "joint.sample",
+      "scenario_id": "evidence-normal",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "reading_id": "initial",
+      "sample_minute": 0,
+      "F": 0,
+      "generation": 1,
+      "Ptest": 6,
+      "s": 1,
+      "previous_id": null
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-normal"
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "evidence-normal",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 1,
+      "minute": 1,
+      "expect": 0,
+      "Eset": 11
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-normal"
+    },
+    {
+      "command": "joint.sample",
+      "scenario_id": "evidence-normal",
+      "request_id": "r5",
+      "fact_id": "f5",
+      "expected_version": 2,
+      "minute": 1,
+      "expect": 0,
+      "reading_id": "new",
+      "sample_minute": 1,
+      "F": 1,
+      "generation": 1,
+      "Ptest": 6,
+      "s": 1,
+      "previous_id": null
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-normal",
+      "at": 5
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-normal",
+      "at": 6
+    },
+    {
+      "command": "joint.sample",
+      "scenario_id": "evidence-lock",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "reading_id": "initial",
+      "sample_minute": 0,
+      "F": 0,
+      "generation": 1,
+      "Ptest": 6,
+      "s": 1,
+      "previous_id": null
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-lock"
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "evidence-lock",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 1,
+      "minute": 1,
+      "expect": 0,
+      "Eset": 12
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "evidence-lock",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 2,
+      "minute": 2,
+      "expect": 0,
+      "Eset": 13
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-lock"
+    },
+    {
+      "command": "drive.hit",
+      "scenario_id": "evidence-lock",
+      "request_id": "r6",
+      "fact_id": "f6",
+      "expected_version": 3,
+      "minute": 2,
+      "expect": 2,
+      "Eset": 13
+    },
+    {
+      "command": "joint.replace",
+      "scenario_id": "evidence-lock",
+      "request_id": "r7",
+      "fact_id": "f7",
+      "expected_version": 3,
+      "minute": 2,
+      "expect": 2,
+      "generation": 0,
+      "new_id": "joint-2",
+      "inspection": {
+        "id": "check-1",
+        "source_id": "synthetic-inspection",
+        "passed": true,
+        "generation": 0,
+        "new_id": "joint-2"
+      }
+    },
+    {
+      "command": "joint.replace",
+      "scenario_id": "evidence-lock",
+      "request_id": "r8",
+      "fact_id": "f8",
+      "expected_version": 3,
+      "minute": 2,
+      "expect": 0,
+      "generation": 1,
+      "new_id": "joint-2",
+      "inspection": {
+        "id": "check-1",
+        "source_id": "synthetic-inspection",
+        "passed": true,
+        "generation": 1,
+        "new_id": "joint-2"
+      }
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-lock"
+    },
+    {
+      "command": "joint.sample",
+      "scenario_id": "evidence-lock",
+      "request_id": "r10",
+      "fact_id": "f10",
+      "expected_version": 4,
+      "minute": 2,
+      "expect": 0,
+      "reading_id": "settled",
+      "sample_minute": 2,
+      "F": 3,
+      "generation": 2,
+      "Ptest": 6,
+      "s": 2,
+      "previous_id": null
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-lock"
+    },
+    {
+      "command": "joint.sample",
+      "scenario_id": "evidence-lock",
+      "request_id": "r12",
+      "fact_id": "f12",
+      "expected_version": 5,
+      "minute": 2,
+      "expect": 0,
+      "reading_id": "replacement",
+      "sample_minute": 2,
+      "F": 3,
+      "generation": 2,
+      "Ptest": 6,
+      "s": 1,
+      "previous_id": "settled"
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "evidence-lock"
+    }
+  ],
+  "hammer-bench": [
+    {
+      "command": "hammer.hit",
+      "scenario_id": "hammer-bench",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 2,
+      "Eset": 12,
+      "W": 11,
+      "source_id": "load"
+    },
+    {
+      "command": "hammer.hit",
+      "scenario_id": "hammer-bench",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 12,
+      "W": 9,
+      "source_id": "load"
+    },
+    {
+      "command": "hammer.hit",
+      "scenario_id": "hammer-bench",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 2,
+      "Eset": 12,
+      "W": 9,
+      "source_id": "load"
+    },
+    {
+      "command": "hammer.replace",
+      "scenario_id": "hammer-bench",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "generation": 1,
+      "new_id": "pad-2"
+    },
+    {
+      "command": "hammer.hit",
+      "scenario_id": "hammer-bench",
+      "request_id": "r5",
+      "fact_id": "f5",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 0,
+      "Eset": 12,
+      "W": 9,
+      "source_id": "load"
+    }
+  ],
+  "soil-bench": [
+    {
+      "command": "soil.advance",
+      "scenario_id": "soil-bench",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "B": 6,
+      "source_id": "exact-boundary"
+    },
+    {
+      "command": "soil.advance",
+      "scenario_id": "soil-bench",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "B": 2,
+      "source_id": "insufficient"
+    },
+    {
+      "command": "soil.advance",
+      "scenario_id": "soil-bench",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 0,
+      "B": 30,
+      "source_id": "end-surplus"
+    },
+    {
+      "command": "soil.advance",
+      "scenario_id": "soil-bench",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 3,
+      "minute": 0,
+      "expect": 2,
+      "B": 30,
+      "source_id": "closed"
+    },
+    {
+      "command": "soil.advance",
+      "scenario_id": "soil-trial",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "B": 0,
+      "source_id": "zero"
+    },
+    {
+      "command": "soil.advance",
+      "scenario_id": "soil-trial",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "B": 3,
+      "source_id": "low-positive"
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "soil-trial",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 2,
+      "minute": 2,
+      "expect": 0,
+      "from_minute": 0,
+      "generation": 1
+    },
+    {
+      "command": "soil.retry",
+      "scenario_id": "soil-trial",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 3,
+      "minute": 2,
+      "expect": 0,
+      "generation": 1,
+      "B": 4,
+      "source_id": "low-positive"
+    },
+    {
+      "command": "soil.wait",
+      "scenario_id": "soil-trial",
+      "request_id": "r5",
+      "fact_id": "f5",
+      "expected_version": 4,
+      "minute": 4,
+      "expect": 0,
+      "from_minute": 2,
+      "generation": 1
+    },
+    {
+      "command": "soil.retry",
+      "scenario_id": "soil-trial",
+      "request_id": "r6",
+      "fact_id": "f6",
+      "expected_version": 5,
+      "minute": 4,
+      "expect": 0,
+      "generation": 1,
+      "B": 8,
+      "source_id": "resume"
+    }
+  ],
+  "joint-bench": [
+    {
+      "command": "joint.impact",
+      "scenario_id": "joint-peak",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "B": 6,
+      "Er": 0,
+      "source_id": "healthy"
+    },
+    {
+      "command": "joint.impact",
+      "scenario_id": "joint-peak",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "B": 31,
+      "Er": 0,
+      "source_id": "peak"
+    },
+    {
+      "command": "joint.impact",
+      "scenario_id": "joint-peak",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 2,
+      "B": 6,
+      "Er": 0,
+      "source_id": "blocked"
+    },
+    {
+      "command": "joint.replace",
+      "scenario_id": "joint-peak",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 2,
+      "generation": 1,
+      "new_id": "joint-2",
+      "inspection": {
+        "id": "check-1",
+        "source_id": "synthetic-inspection",
+        "passed": false,
+        "generation": 1,
+        "new_id": "joint-2"
+      }
+    },
+    {
+      "command": "joint.replace",
+      "scenario_id": "joint-peak",
+      "request_id": "r5",
+      "fact_id": "f5",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 0,
+      "generation": 1,
+      "new_id": "joint-2",
+      "inspection": {
+        "id": "check-1",
+        "source_id": "synthetic-inspection",
+        "passed": true,
+        "generation": 1,
+        "new_id": "joint-2"
+      }
+    },
+    {
+      "command": "joint.impact",
+      "scenario_id": "joint-cumulative",
+      "request_id": "r1",
+      "fact_id": "f1",
+      "expected_version": 0,
+      "minute": 0,
+      "expect": 0,
+      "B": 12,
+      "Er": 0,
+      "source_id": "hard-equality"
+    },
+    {
+      "command": "joint.impact",
+      "scenario_id": "joint-cumulative",
+      "request_id": "r2",
+      "fact_id": "f2",
+      "expected_version": 1,
+      "minute": 0,
+      "expect": 0,
+      "B": 12,
+      "Er": 0,
+      "source_id": "damage-equality"
+    },
+    {
+      "command": "joint.replace",
+      "scenario_id": "joint-cumulative",
+      "request_id": "r3",
+      "fact_id": "f3",
+      "expected_version": 2,
+      "minute": 0,
+      "expect": 0,
+      "generation": 1,
+      "new_id": "joint-2",
+      "inspection": {
+        "id": "check-1",
+        "source_id": "synthetic-inspection",
+        "passed": true,
+        "generation": 1,
+        "new_id": "joint-2"
+      }
+    },
+    {
+      "command": "joint.sample",
+      "scenario_id": "joint-cumulative",
+      "request_id": "r4",
+      "fact_id": "f4",
+      "expected_version": 3,
+      "minute": 0,
+      "expect": 0,
+      "reading_id": "low-load",
+      "sample_minute": 0,
+      "F": 3,
+      "generation": 2,
+      "Ptest": 5,
+      "s": 1,
+      "previous_id": null
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "joint-cumulative"
+    },
+    {
+      "command": "joint.sample",
+      "scenario_id": "joint-cumulative",
+      "request_id": "r6",
+      "fact_id": "f6",
+      "expected_version": 4,
+      "minute": 0,
+      "expect": 0,
+      "reading_id": "enough",
+      "sample_minute": 0,
+      "F": 3,
+      "generation": 2,
+      "Ptest": 6,
+      "s": 1,
+      "previous_id": "low-load"
+    },
+    {
+      "command": "joint.assess",
+      "scenario_id": "joint-cumulative"
+    }
+  ]
+}
