@@ -5,9 +5,7 @@ from contextlib import contextmanager
 from . import drive, joint
 from .model import Blocked, Invalid, encode
 
-TABLES = ('hammer_config', 'pads', 'energy', 'soil_config', 'layers', 'layer_state',
-          'soil_state', 'penetrations', 'segments', 'rests', 'joint_config', 'joints',
-          'pile', 'impacts', 'inspections', 'samples', 'candidates')
+TABLES = drive.TABLES
 
 
 def dump(value):
@@ -16,6 +14,7 @@ def dump(value):
 
 class Projection:
     def __init__(self, setup, db=None, fault=None):
+        self.setup = setup
         self.id = setup['scenario_id']
         self.mode = setup['mode']
         self.minute = setup['minute']
@@ -25,10 +24,15 @@ class Projection:
         self.memory = {table: {} for table in TABLES} if db is None else None
 
     def put(self, table, key, value):
-        record = dump(value)
         if self.db is None:
-            self.memory[table][key] = record
+            if value is None:
+                self.memory[table].pop(key, None)
+            else:
+                self.memory[table][key] = dump(value)
+        elif value is None:
+            self.db.execute(f'DELETE FROM {table} WHERE scenario_id=? AND entity_id=?', (self.id, key))
         else:
+            record = dump(value)
             self.db.execute(f'''INSERT INTO {table} VALUES (?, ?, ?)
                 ON CONFLICT(scenario_id, entity_id) DO UPDATE SET data=excluded.data''',
                             (self.id, key, record))
@@ -62,9 +66,9 @@ class Projection:
                     version=self.version, sequence=self.sequence)
 
 
-def accepted(state, event, result):
+def accepted(state, event, result, receipt=''):
     return dict(state.metadata(), status='ACCEPTED', fact_id=event['fact_id'],
-                result=encode(result), units=drive.UNITS)
+                result=encode(result), receipt=receipt, units=drive.UNITS)
 
 
 class Store:
@@ -97,7 +101,11 @@ class Store:
             self.db.execute('''CREATE TABLE IF NOT EXISTS events (
                 sequence INTEGER PRIMARY KEY, scenario_id TEXT NOT NULL REFERENCES scenarios(id),
                 fact_id TEXT NOT NULL, command TEXT NOT NULL, payload TEXT NOT NULL,
-                response TEXT NOT NULL, UNIQUE(scenario_id, fact_id))''')
+                response TEXT NOT NULL, receipt TEXT NOT NULL DEFAULT '',
+                UNIQUE(scenario_id, fact_id))''')
+            columns = {row[1] for row in self.db.execute('PRAGMA table_info(events)')}
+            if 'receipt' not in columns:
+                self.db.execute("ALTER TABLE events ADD COLUMN receipt TEXT NOT NULL DEFAULT ''")
             self.db.execute('''CREATE TABLE IF NOT EXISTS requests (
                 scenario_id TEXT NOT NULL REFERENCES scenarios(id), request_id TEXT NOT NULL,
                 command TEXT NOT NULL, payload TEXT NOT NULL, code INTEGER NOT NULL, response TEXT NOT NULL,
@@ -147,17 +155,27 @@ class Store:
                 if previous[:2] != (command, payload):
                     raise Invalid('REQUEST_CONFLICT')
                 return previous[2], json.loads(previous[3])
-            existing = self.db.execute('''SELECT command, payload, response FROM events
+            existing = self.db.execute('''SELECT command, payload, response, receipt FROM events
                 WHERE scenario_id=? AND fact_id=?''', (key, fact)).fetchone()
             if existing:
                 if existing[:2] != (command, business):
                     raise Invalid('FACT_CONFLICT')
-                code, response = 0, existing[2]
+                code, response, receipt = 0, existing[2], existing[3]
+            elif command == 'drive.update':
+                try:
+                    result = drive.execute(state, command, event)
+                except Blocked as error:
+                    return 2, json.loads(dump(dict(state.metadata(), status='REJECTED',
+                                                   reason=str(error))))
+                return 0, json.loads(dump(dict(state.metadata(), status='PREDICTED',
+                                               result=encode(result), receipt='',
+                                               units=drive.UNITS)))
             else:
                 if event['expected_version'] != state.version:
                     raise Invalid('VERSION_CONFLICT')
                 if event['minute'] < state.minute:
                     raise Invalid('TIME_REVERSED')
+
                 self.db.execute('SAVEPOINT business')
                 try:
                     result = drive.execute(state, command, event)
@@ -165,11 +183,13 @@ class Store:
                     self.db.execute('ROLLBACK TO business')
                     code, response = 2, dump(dict(state.metadata(), status='REJECTED', reason=str(error)))
                 else:
-                    cursor = self.db.execute('''INSERT INTO events (scenario_id, fact_id, command, payload, response)
-                                              VALUES (?, ?, ?, ?, '')''', (key, fact, command, business))
+                    cursor = self.db.execute('''INSERT INTO events (scenario_id, fact_id, command, payload, response, receipt)
+                                              VALUES (?, ?, ?, ?, '', '')''', (key, fact, command, business))
                     state.advance(event, cursor.lastrowid)
-                    code, response = 0, dump(accepted(state, event, result))
-                    self.db.execute('UPDATE events SET response=? WHERE sequence=?', (response, state.sequence))
+                    receipt = drive.receipt_event(command, event, result)
+                    code, response = 0, dump(accepted(state, event, result, receipt))
+                    self.db.execute('UPDATE events SET response=?, receipt=? WHERE sequence=?',
+                                    (response, receipt, state.sequence))
                     self.db.execute('UPDATE scenarios SET minute=?, version=?, sequence=? WHERE id=?',
                                     (state.minute, state.version, state.sequence, key))
                 self.db.execute('RELEASE business')
@@ -180,9 +200,9 @@ class Store:
     def replay(self, setup, cutoff=None):
         state = Projection(setup)
         drive.initialize(state, setup)
-        rows = self.db.execute('''SELECT sequence, fact_id, command, payload, response FROM events
+        rows = self.db.execute('''SELECT sequence, fact_id, command, payload, response, receipt FROM events
             WHERE scenario_id=? AND (? IS NULL OR sequence<=?) ORDER BY sequence''', (state.id, cutoff, cutoff))
-        for sequence, fact, command, payload, response in rows:
+        for sequence, fact, command, payload, response, stored in rows:
             try:
                 event = json.loads(payload)
                 if event['scenario_id'] != state.id or event['fact_id'] != fact:
@@ -194,11 +214,14 @@ class Store:
                 if event['minute'] < state.minute:
                     raise Invalid('TIME_REVERSED')
                 result = drive.execute(state, command, event)
+                receipt = drive.receipt_event(command, event, result)
             except (Blocked, Invalid, KeyError, ValueError) as error:
                 return state, dict(table='events', key=sequence, reason=str(error))
             state.advance(event, sequence)
-            if dump(accepted(state, event, result)) != response:
+            if dump(accepted(state, event, result, receipt)) != response:
                 return state, dict(table='events', key=sequence, field='response')
+            if receipt != stored:
+                return state, dict(table='events', key=sequence, field='receipt')
         return state, None
 
     def audit(self, key):
@@ -218,7 +241,12 @@ class Store:
                         break
             return dict(actual.metadata(), status='DIVERGED' if difference else 'OK', difference=difference)
 
-    def query(self, key, group, sequence=None, at=None, assess=False):
+    def forecast(self, key, raw):
+        with self.transaction(write=False):
+            setup, state = self.load(key)
+            return encode(dict(state.metadata(), units=drive.UNITS, **drive.forecast_view(state, raw)))
+
+    def query(self, key, group, sequence=None, at=None, assess=False, policy=None):
         with self.transaction(write=False):
             setup, state = self.load(key)
             if group != state.mode and state.mode != 'drive':
@@ -229,11 +257,13 @@ class Store:
                 state, difference = self.replay(setup, sequence)
                 if difference:
                     raise Invalid('HISTORY_DIVERGED')
+            if group == 'reconcile':
+                return encode(dict(state.metadata(), units=drive.UNITS, **drive.reconcile_view(state, policy)))
             if assess:
                 at = state.minute if at is None else at
                 if at < state.minute:
                     raise Invalid('ASSESS_TIME_REVERSED')
                 return encode(dict(state.metadata(), units=drive.UNITS, **joint.assess(state, at)))
-            groups = dict(hammer=TABLES[:3], soil=TABLES[3:10], joint=TABLES[10:], drive=TABLES)
+            groups = dict(hammer=TABLES[:3], soil=TABLES[3:10], joint=TABLES[10:17], drive=TABLES)
             return dict(state.metadata(), source_id=setup['source_id'], units=drive.UNITS,
                         projection={table: state.rows(table) for table in groups[group]})

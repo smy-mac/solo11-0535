@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .demo import CASES, run_demo
-from .drive import COMMANDS
+from .drive import COMMANDS, POLICIES
 from .model import Invalid, identifier, minute, number
 from .storage import Store, dump
 
@@ -47,6 +47,13 @@ def parser():
             target.add_argument('--sequence')
             if action == 'assess':
                 target.add_argument('--at')
+    reconcile = commands.add_parser('reconcile').add_subparsers(dest='action', required=True)
+    query = reconcile.add_parser('query')
+    query.add_argument('--scenario', required=True)
+    query.add_argument('--sequence')
+    query.add_argument('--policy', choices=POLICIES)
+    forecast = reconcile.add_parser('forecast')
+    forecast.add_argument('--file', required=True, help='JSON 预测文件，- 表示标准输入')
     return root
 
 
@@ -65,6 +72,13 @@ def main(argv=None):
             elif args.group == 'audit':
                 result = store.audit(identifier(args.scenario))
                 code = 0 if result['status'] == 'OK' else 2
+            elif args.group == 'reconcile':
+                if args.action == 'query':
+                    sequence = number(args.sequence, high=2**63-1, integer=True) if args.sequence is not None else None
+                    result = store.query(identifier(args.scenario), 'reconcile', sequence, policy=args.policy)
+                else:
+                    payload = read(args.file)
+                    code, result = store.submit('drive.update', payload)
             elif args.action in ('show', 'assess'):
                 sequence = number(args.sequence, high=2**63-1, integer=True) if args.sequence is not None else None
                 at = getattr(args, 'at', None)
