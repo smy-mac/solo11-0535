@@ -7,7 +7,8 @@ from .model import Blocked, Invalid, encode
 
 TABLES = ('hammer_config', 'pads', 'energy', 'soil_config', 'layers', 'layer_state',
           'soil_state', 'penetrations', 'segments', 'rests', 'joint_config', 'joints',
-          'pile', 'impacts', 'inspections', 'samples', 'candidates')
+          'pile', 'impacts', 'inspections', 'samples', 'candidates',
+          'pool_state', 'pool_orders', 'pool_ledger')
 
 
 def dump(value):
@@ -163,7 +164,10 @@ class Store:
                     result = drive.execute(state, command, event)
                 except Blocked as error:
                     self.db.execute('ROLLBACK TO business')
-                    code, response = 2, dump(dict(state.metadata(), status='REJECTED', reason=str(error)))
+                    rejected = dict(state.metadata(), status='REJECTED', reason=str(error))
+                    if error.details is not None:
+                        rejected['details'] = encode(error.details)
+                    code, response = 2, dump(rejected)
                 else:
                     cursor = self.db.execute('''INSERT INTO events (scenario_id, fact_id, command, payload, response)
                                               VALUES (?, ?, ?, ?, '')''', (key, fact, command, business))
@@ -234,6 +238,6 @@ class Store:
                 if at < state.minute:
                     raise Invalid('ASSESS_TIME_REVERSED')
                 return encode(dict(state.metadata(), units=drive.UNITS, **joint.assess(state, at)))
-            groups = dict(hammer=TABLES[:3], soil=TABLES[3:10], joint=TABLES[10:], drive=TABLES)
+            groups = dict(hammer=TABLES[:3], soil=TABLES[3:10], joint=TABLES[10:17], drive=TABLES)
             return dict(state.metadata(), source_id=setup['source_id'], units=drive.UNITS,
                         projection={table: state.rows(table) for table in groups[group]})

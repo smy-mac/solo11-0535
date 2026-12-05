@@ -12,8 +12,10 @@ def ready(state):
     return pad
 
 
-def budget(state, energy):
-    pad = ready(state)
+def budget(state, energy, pad=None):
+    if pad is None:
+        pad = ready(state)
+    require(pad['status'] == 'READY', 'PAD_SPENT')
     cfg = state.get('hammer_config', 'config')
     stiffness = Fraction(cfg['K0']) + pad['w'] * Fraction(cfg['k'])
     incoming = Fraction(cfg['eta']) * energy
@@ -24,7 +26,7 @@ def budget(state, energy):
                 efficiency_loss=energy-incoming, x=compression, P=loss, B=incoming-loss)
 
 
-def finish(state, event, entry, work):
+def finish(state, event, entry, work, pad=None):
     require(0 <= work <= entry['B'], 'WORK_EXCEEDS_BUDGET')
     cfg = state.get('hammer_config', 'config')
     remaining = entry['B'] - work
@@ -32,7 +34,8 @@ def finish(state, event, entry, work):
     entry.update(W=work, U=remaining, Er=rebound, unused=remaining-rebound)
     entry['balanced'] = entry['Eset'] == sum(entry[k] for k in ('efficiency_loss', 'P', 'W', 'Er', 'unused'))
     state.put('energy', event['fact_id'], dict(entry, minute=event['minute'], source_id=event.get('source_id')))
-    pad = state.active('pads')
+    if pad is None:
+        pad = state.active('pads')
     pad['w'] += 1
     if pad['w'] == cfg['L']:
         pad['status'] = 'SPENT'

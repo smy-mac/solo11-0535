@@ -7,7 +7,9 @@ class Invalid(ValueError):
 
 
 class Blocked(Exception):
-    pass
+    def __init__(self, reason, details=None):
+        super().__init__(reason)
+        self.details = details
 
 
 def fields(value, names):

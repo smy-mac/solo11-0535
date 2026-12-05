@@ -30,6 +30,7 @@ python3 -B -m unittest discover -s tests -v
 | `joint impact` | `--file FILE`，接头台架冲击 |
 | `joint replace` / `joint sample` | `--file FILE`，接头台架或联合场景换接头、录读数 |
 | `drive hit` / `drive retry` | `--file FILE`，联合场景普通冲击或试击 |
+| `drive open` | `--file FILE`，锤垫周转台账开单核单（可选，仅 `pad_pool` 种子启用） |
 | `hammer show` / `soil show` / `joint show` / `drive show` | `--scenario ID [--sequence N]`，查看领域账簿和投影。`0` 表示种入时 |
 | `joint assess` | `--scenario ID [--sequence N] [--at MIN]`，复核证据并输出逐项检查 |
 
@@ -54,8 +55,9 @@ JSON
 | `joint replace` | `generation`, `new_id`, `inspection`。检查对象示例 `{"id":"check-1","source_id":"synthetic-inspection","passed":true,"generation":1,"new_id":"joint-2"}` |
 | `joint sample` | `reading_id`, `sample_minute`, `F`, `generation`, `Ptest`, `s`, `previous_id`。同一 F 的首笔前序为 `null` |
 | `drive hit` / `drive retry` | `Eset`。试击另填土停打 `generation` |
+| `drive open` | `batch_id`, `orders`。每张工单含 `order_id`、`Eset`、`pmin`、`smax`，一批 1–6 张。池式 `drive hit` 携带 `batch_id`、`order_id`，不再带 `Eset` |
 
-种子登记 `scenario_id`、`mode`、`source_id`、`minute`。按模式填写 `hammer` 与 `pad_id`、`soil` 与连续 `layers` 和初深 `z`、`joint` 与 `joint_id` 和 `pile_id`。接头台架可选配 `layers` 和 `z`，用于静测。联合场景包含全部三组配置。种子配置及已用代次 ID 随场景保留。
+种子登记 `scenario_id`、`mode`、`source_id`、`minute`。按模式填写 `hammer` 与 `pad_id`、`soil` 与连续 `layers` 和初深 `z`、`joint` 与 `joint_id` 和 `pile_id`。联合场景可用 `pad_pool`（对象数组，每项 `pad_id` 与期初 `w`）替代 `pad_id` 启用锤垫周转台账。接头台架可选配 `layers` 和 `z`，用于静测。种子配置及已用代次 ID 随场景保留。
 
 ## 单位、计算与状态
 
@@ -66,6 +68,14 @@ JSON
 - **接头** `HEALTHY → LOCKED → RETIRED`。`σ=αB+βEr`，每击累计 `max(0,σ−Ssoft)`。`σ>Shard` 或 `d≥Dlimit` 锁闭下次冲击，双因可并存。通过绑定代次及新 ID 的检查后建立健康新接头。
 - **证据** `C=Σq×max(0,min(z,层底)−层顶)`。每击和每次接头更换推进 `F`。最新同戳读数作为候选，即使补测失败也会替换之前的候选。有效窗为 `[sample_minute,sample_minute+T)`。历史复核使用截止序号可见的读数及当时训练分钟。
 
+## 锤垫周转台账（可选）
+
+联合种子用 `pad_pool` 替代单个 `pad_id` 时启用周转台账：登记至多三块垫的实物编号与期初已用击数（均须小于寿命 `L`），一台模拟桩共用一套锤垫参数。启用后普通击进、换垫、休止、试击等会改变模拟桩物理状态的手续一律停办，只能走 `drive open` 与池式 `drive hit`。
+
+- **开单核单** `drive open`。一批至多六张具名工单，每张规定一击的 `Eset`、最低贯入 `pmin`、最高应力 `smax`，边界值可取。开单不消耗垫、不预写击次。台账在内存仿真投影上沿完整状态做对抗式结算：只有任意工单先叫、且任选一块能满足本击的垫后，全部余单仍能按任意先后兑现，才承诺整批。本击合格要求贯入达标、应力不超限，且土台保持 `RUN`、接头保持 `HEALTHY`。拒绝返回 `POOL_BATCH_NOT_FEASIBLE`，`details.blockers` 逐单逐垫给出 `unusable_now`（本击就不合格）或 `blocks_remaining`（附被堵死的后续工单号），且垫与桩况保持期初状态。
+- **领垫实打** 池式 `drive hit` 携带 `batch_id` 与 `order_id`，台账用工单设定量选垫并实打。每办成一张，即使贯入为零，所用垫也加一击；有寿命回库存，到寿命留 `SPENT` 报废账。实击、垫磨耗与工单销账在同一事务生效，存储故障整体回滚。在所有仍能兑现原承诺的垫中按 `most_worn_first` 规则领垫（磨耗最高优先、同磨耗按编号），把全新垫的高能量本领取留给后续；响应 `selection` 给出备选垫、击后库存、报废标记，并用同一仿真引擎实测各可用垫眼下还能接本批哪类工单（`spare_capacity`），接班人可用下一批正式开单核对。
+- **查询与恢复** `drive show` 可见 `pool_state`（`IDLE/OPEN/COMPLETE`）、`pool_orders`（余单与销账状态）、`pool_ledger`（每笔实击的事实号与垫编号）。请求重送返回原回执、同事实不重复扣寿命，审计重放覆盖全部台账表。
+
 ## 返回值和恢复
 
 退出码 `0` 为正常响应或物理击次已完成后触发停打，`2` 为业务拒绝或审计定位差异，`3` 为输入或冲突，`4` 为存储故障。资格查询以 `status` 和 `reason` 表明结论。按 `JOINT_LOCKED`、`CAPACITY_LOW`、`NO_SAMPLE`、`STALE_SAMPLE`、`SAMPLE_EXPIRED`、`TEST_LOAD_LOW`、`SETTLEMENT_HIGH` 的顺序判断，全部通过为 `QUALIFIED`。
@@ -73,7 +83,7 @@ JSON
 - 锤垫门槛为 `PAD_SPENT`、`PAD_NOT_SPENT`、`PAD_GENERATION`、`PAD_ID_USED`、`WORK_EXCEEDS_BUDGET`。
 - 土层门槛为 `PROFILE_END`、`SOIL_HELD`、`SOIL_NOT_HELD`、`HOLD_GENERATION`、`REST_TOO_SHORT`、`REST_INTERVAL`。
 - 接头门槛为 `JOINT_LOCKED`、`JOINT_NOT_LOCKED`、`JOINT_GENERATION`、`JOINT_ID_USED`、`INSPECTION_USED`、`INSPECTION_FAILED`、`REBOUND_EXCEEDS_BUDGET`。冲击锁因是 `PEAK`、`CUMULATIVE`。
-- 证据写入门槛为 `READING_ID_USED`、`SAMPLE_MINUTE`、`STALE_STAMP`、`SAMPLE_PREDECESSOR`。版本及身份冲突为 `VERSION_CONFLICT`、`REQUEST_CONFLICT`、`FACT_CONFLICT`、`SEED_CONFLICT`。倒退时间为 `TIME_REVERSED` 或 `ASSESS_TIME_REVERSED`。
+- 证据写入门槛为 `READING_ID_USED`、`SAMPLE_MINUTE`、`STALE_STAMP`、`SAMPLE_PREDECESSOR`。周转台账门槛为 `POOL_NOT_ENABLED`、`POOL_BATCH_OPEN`、`POOL_BATCH_ID_USED`、`POOL_BATCH_NOT_FEASIBLE`、`POOL_NO_OPEN_BATCH`、`POOL_ORDER_UNKNOWN`、`POOL_ORDER_DONE`、`POOL_NO_PAD`、`POOL_BATCH_LOCKED`；种子与工单校验为 `POOL_MODE`、`POOL_SIZE`、`POOL_PAD_DUPLICATE`、`POOL_PAD_WORN`、`POOL_ORDER_SIZE`、`POOL_ORDER_DUPLICATE`。版本及身份冲突为 `VERSION_CONFLICT`、`REQUEST_CONFLICT`、`FACT_CONFLICT`、`SEED_CONFLICT`。倒退时间为 `TIME_REVERSED` 或 `ASSESS_TIME_REVERSED`。
 
 版本从 0 开始，每个新接受事实加一。同请求相同规范载荷返回原响应，同事实可换请求键重放。业务拒绝保留请求响应，恢复条件后用新请求键重办。存储异常回滚整笔请求，可以用原键重试。写入采用 `BEGIN IMMEDIATE`，查询读同一事务快照。演示的静测查询绑定对应步骤的提交序号，同库重跑时可重现当时视图。
 
